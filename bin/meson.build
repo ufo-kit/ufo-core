@@ -32,7 +32,7 @@ if completiondir == ''
     bash_completion = dependency('bash-completion', required: false)
 
     if bash_completion.found()
-        completiondir = bash_completion.get_pkgconfig_variable('completionsdir')
+        completiondir = bash_completion.get_variable(pkgconfig: 'completionsdir')
     else
         completiondir = join_paths(datadir, 'bash-completion/completions')
     endif
