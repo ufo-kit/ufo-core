@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.10)
 
 #{{{ sources
 set(ufocore_SRCS
@@ -217,11 +217,12 @@ if(GTK_DOC_FOUND)
 
         configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../docs/scangobj.sh.in" "${docs_out}/scangobj.sh")
 
-        add_custom_target(docbook)
-        add_custom_command(TARGET docbook PRE_BUILD
-                           COMMAND ${CMAKE_COMMAND} -E
-                                   copy ${docs_xml_in} ${docs_xml_out}
-                                   DEPENDS ${docs_xml_out})
+        add_custom_command(OUTPUT ${docs_xml_out}
+            COMMAND ${CMAKE_COMMAND} -E
+                    copy ${docs_xml_in} ${docs_xml_out}
+            DEPENDS ${docs_xml_in})
+
+        add_custom_target(docbook DEPENDS ${docs_xml_out})
 
         add_custom_command(OUTPUT ${docs_out}/Ufo-decl.txt
             COMMAND ${GTK_DOC_SCAN}

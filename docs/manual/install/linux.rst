@@ -204,7 +204,7 @@ Build, test and install everything with ::
 Building and running the tests ::
 
   $ cd build
-  $ ninja configure -Dwith_tests=true
+  $ meson configure -Dwith_tests=true
   $ ninja test
 
 

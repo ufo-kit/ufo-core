@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.10)
 
 find_program(SPHINX sphinx-build PATHS /usr/local/bin /usr/bin)
 find_program(A2X NAMES a2x a2x.py)
