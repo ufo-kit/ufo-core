@@ -43,3 +43,4 @@ python/dist
 python/ufo.egg-info
 /.project
 CMakeLists.txt.user
+.vscode
